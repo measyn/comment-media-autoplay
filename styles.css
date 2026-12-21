@@ -165,7 +165,7 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
   border-radius: 50%;
   background: #0000008f;
   opacity: 1;
-  transition: opacity 300ms ease;
+  transition: opacity 50ms ease;
 }
 .media-tile[data-playback="playing"] .media-overlay { opacity: 0; }
 .media-overlay img { filter: brightness(0) invert(1); }
