@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fff">
+  <title>Медиа в комментариях</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <section class="screen" aria-label="Экран комментариев">
+      <header class="comments-header">
+        <h2>Комментарии <span>7</span></h2>
+        <div class="sorting">По популярности <img src="assets/icons/down.svg" alt="" width="16" height="16"></div>
+      </header>
+      <section class="feed" id="feed" aria-label="Лента комментариев" tabindex="0">
+        <article class="comment">
+          <span class="avatar" aria-hidden="true">АП</span>
+          <div class="comment-body">
+            <header class="byline"><strong>Аня Павлова</strong><time>12:48</time></header>
+            <p>На телефоне вложения можно листать свайпом.</p>
+            <div class="actions"></div>
+          </div>
+        </article>
+
+        <article class="comment media-case" id="case-2" data-case="2">
+          <span class="avatar" aria-hidden="true">СН</span>
+          <div class="comment-body">
+            <header class="byline"><strong>Саша Новикова</strong><time>12:49</time></header>
+            <div class="gallery" role="group" aria-label="2 вложения" tabindex="0"></div>
+            <div class="actions"></div>
+          </div>
+        </article>
+
+        <article class="comment">
+          <span class="avatar" aria-hidden="true">ИК</span>
+          <div class="comment-body">
+            <header class="byline"><strong>Илья Котов</strong><time>12:50</time></header>
+            <p>Портретное видео занимает меньше места по ширине.</p>
+            <div class="actions"></div>
+          </div>
+        </article>
+
+        <article class="comment media-case" id="case-4" data-case="4">
+          <span class="avatar" aria-hidden="true">ЛО</span>
+          <div class="comment-body">
+            <header class="byline"><strong>Лена Орлова</strong><time>12:51</time></header>
+            <div class="gallery" role="group" aria-label="4 вложения" tabindex="0"></div>
+            <div class="actions"></div>
+          </div>
+        </article>
+
+        <article class="comment">
+          <span class="avatar" aria-hidden="true">ВС</span>
+          <div class="comment-body">
+            <header class="byline"><strong>Вера Соколова</strong><time>12:52</time></header>
+            <p>Сравните плитки в начале и в конце ряда.</p>
+            <div class="actions"></div>
+          </div>
+        </article>
+
+        <article class="comment media-case" id="case-10" data-case="10">
+          <span class="avatar" aria-hidden="true">МБ</span>
+          <div class="comment-body">
+            <header class="byline"><strong>Максим Белов</strong><time>12:53</time></header>
+            <div class="gallery" role="group" aria-label="10 вложений" tabindex="0"></div>
+            <div class="actions"></div>
+          </div>
+        </article>
+
+        <article class="comment">
+          <span class="avatar" aria-hidden="true">АР</span>
+          <div class="comment-body">
+            <header class="byline"><strong>Артём Романов</strong><time>12:54</time></header>
+            <p>Последнее вложение можно открыть на весь экран.</p>
+            <div class="actions"></div>
+          </div>
+        </article>
+      </section>
+      <div class="vertical-guide" aria-hidden="true"></div>
+      <div class="horizontal-guide" aria-hidden="true" hidden></div>
+    </section>
+
+    <aside class="controls" aria-labelledby="prototype-title">
+      <div class="intro">
+        <h1 id="prototype-title">Медиа в комментариях</h1>
+        <p>Прокрутите комментарии, затем листайте вложения внутри ряда. Автоматически играет только одна плитка.</p>
+      </div>
+      <div class="control-card">
+        <nav class="cases" aria-label="Перейти к сценарию">
+          <button type="button" data-jump="2" aria-current="true"><strong>2</strong> вложения</button>
+          <button type="button" data-jump="4"><strong>4</strong> вложения</button>
+          <button type="button" data-jump="10"><strong>10</strong> вложений</button>
+        </nav>
+        <div class="transport">
+          <p id="position">Вложение 1 из 2</p>
+          <div class="gallery-controls" aria-label="Прокрутить ряд вложений">
+            <button type="button" id="previous" aria-label="Предыдущее вложение">←</button>
+            <button type="button" id="next" aria-label="Следующее вложение">→</button>
+            <button type="button" id="last">К последнему</button>
+          </div>
+        </div>
+        <label class="option"><input type="checkbox" id="autoplay" checked> Автоплей</label>
+        <label class="option"><input type="checkbox" id="guides"> Показать линии фокуса</label>
+      </div>
+      <section class="principle" aria-labelledby="principle-title">
+        <h2 id="principle-title">Как выбирается вложение</h2>
+        <ol>
+          <li>По вертикали фокус получает ряд, видимый минимум на 60% и ближайший к середине списка. Внизу списка фокус переходит к последнему видимому ряду.</li>
+          <li>На первых 20 px прокрутки линия стоит слева, на последних 20 px — перед правым отступом. Между этими зонами она на 40% ширины ряда слева.</li>
+          <li>Автоматически играет плитка под линией. В зазоре продолжает играть плитка слева.</li>
+          <li>Оверлей скрывается при запуске и возвращается на паузе за 300 мс. Тап открывает полноэкранный плеер.</li>
+        </ol>
+      </section>
+    </aside>
+  </main>
+
+  <dialog class="media-player" id="media-player" aria-label="Полноэкранный плеер">
+    <header class="media-player-header">
+      <h2 id="player-title"></h2>
+      <button id="player-close" type="button" autofocus>Закрыть</button>
+    </header>
+    <video id="player-video" controls playsinline preload="metadata" aria-labelledby="player-title"></video>
+  </dialog>
+
+  <template id="media-tile">
+    <button class="media-tile" type="button" data-playback="idle">
+      <video muted playsinline loop preload="none" aria-hidden="true"></video>
+      <img class="media-poster" alt="" aria-hidden="true">
+      <span class="media-overlay" aria-hidden="true"><img width="24" height="24" alt=""></span>
+      <span class="media-error" hidden>Не загрузилось</span>
+    </button>
+  </template>
+  <template id="comment-actions">
+    <span><img src="assets/icons/reply.svg" alt="" width="20" height="20">Ответить</span>
+    <span><img src="assets/icons/like.svg" alt="" width="20" height="20">Класс</span>
+  </template>
+</body>
+</html>
